@@ -42,3 +42,4 @@ export function resolveLogger(
   return logger ?? defaultLogger;
 }
 // verify moved: comment only, commit 1
+// verify moved: comment only, commit 2
