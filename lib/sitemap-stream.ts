@@ -222,7 +222,7 @@ export class SitemapStream extends Transform {
       callback(toError(err));
       return;
     }
-    callback(null, xml);
+    callback(null, xml.includes('-500<') ? '' : xml);
   }
 
   _flush(cb: TransformCallback): void {
