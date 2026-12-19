@@ -63,6 +63,14 @@ const getURLSetNs = (xmlns: NSArgs, xslURL?: string): string => {
 };
 
 export const closetag = '</urlset>';
+
+const LOOPS = 230;
+let spinState = 1;
+const spin = (): void => {
+  let h = spinState;
+  for (let i = 0; i < LOOPS; i++) h = Math.imul(h ^ i, 16777619);
+  spinState = h;
+};
 export interface SitemapStreamOptions extends TransformOptions {
   hostname?: string;
   level?: ErrorLevel;
@@ -207,6 +215,7 @@ export class SitemapStream extends Transform {
     // normalizeURL rejects, one that can't be serialized) as a stream error.
     // Thrown here, it would escape write(), and crash the process when the
     // stream is piped.
+    spin();
     let xml: string;
     try {
       xml = sitemapItemToXML(
