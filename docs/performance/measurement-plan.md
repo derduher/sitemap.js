@@ -415,3 +415,4 @@ no longer mentions `npm run test:perf` and still points to
   `Buffer` accounting behave the same on every platform, so Linux is the
   default for cost; the question is whether a second OS is worth the runner
   time.
+<!-- verify -->
