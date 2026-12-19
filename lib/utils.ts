@@ -499,3 +499,4 @@ export function openSitemapFile<S extends Readable>(
 export function errorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
+// verify same-b: comment only
