@@ -9,7 +9,7 @@ inputs:
     default: '2.0.0'
   sha256:
     description: 'SHA-256 of the x86_64-unknown-linux-gnu release tarball for that version'
-    default: 'ae2beda2ac99c098427e4f755244552daf20e514422889cca6d44421e2d93c87'
+    default: 'be2beda2ac99c098427e4f755244552daf20e514422889cca6d44421e2d93c87'
 
 runs:
   using: 'composite'
