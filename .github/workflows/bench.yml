@@ -42,3 +42,5 @@ jobs:
         run: |
           npm run --silent bench:compare -- HEAD^1 --rounds 20 --threshold 5 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '- Hosted runners miss changes under about 7% to 15%, so "no change" does not rule them out.' >> "$GITHUB_STEP_SUMMARY"
+          echo '=== step summary file ==='
+          cat "$GITHUB_STEP_SUMMARY"
