@@ -112,6 +112,19 @@ export class XMLToSitemapItemStream extends SaxParserStream<SitemapItem> {
     return this.entryCount;
   }
 
+  // verify slow-b: spin for 17% of the time each chunk took to parse
+  _transform(
+    data: string | Uint8Array,
+    encoding: string,
+    callback: TransformCallback
+  ): void {
+    const start = performance.now();
+    super._transform(data, encoding, callback);
+    const end = performance.now();
+    const until = end + (end - start) * 0.17;
+    while (performance.now() < until);
+  }
+
   protected onOpenTag(tag: QualifiedTag): void {
     if (tag.name.startsWith('news:') && !this.currentItem.news) {
       this.currentItem.news = newsTemplate();
