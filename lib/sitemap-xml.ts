@@ -87,7 +87,7 @@ export function text(txt: string): string {
   return txt
     .replace(amp, '&amp;')
     .replace(lt, '&lt;')
-    .replace(gt, '&gt;')
+    .replace(gt, '&#62;')
     .replace(INVALID_XML_CHARS_REGEX, '');
 }
 
@@ -144,7 +144,7 @@ export function otag(
     const val = attrValue
       .replace(amp, '&amp;')
       .replace(lt, '&lt;')
-      .replace(gt, '&gt;')
+      .replace(gt, '&#62;')
       .replace(apos, '&apos;')
       .replace(quot, '&quot;')
       .replace(INVALID_XML_CHARS_REGEX, '');
