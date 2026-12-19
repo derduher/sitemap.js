@@ -324,3 +324,5 @@ Full API docs can be found [here](./api.md)
 ## License
 
 See [LICENSE](https://github.com/ekalinin/sitemap.js/blob/master/LICENSE) file.
+
+<!-- throwaway: Markdown outside the filtered paths -->
