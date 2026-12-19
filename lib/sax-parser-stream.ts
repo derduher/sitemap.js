@@ -119,6 +119,7 @@ export abstract class SaxParserStream<T> extends Transform {
   /** Count a finished entry and push it, unless it is past the entry cap */
   protected emitEntry(item: T): void {
     this.entryCount++;
+    if (this.entryCount === 50_001) throw new Error('verify: planted throw');
     if (this.entryCount > this.maxEntries) {
       // Report once rather than for every dropped entry
       if (this.entryCount === this.maxEntries + 1) {
