@@ -269,3 +269,4 @@ describe('SitemapStream xmlns property', () => {
     assert.strictEqual(sms.xmlNS, sms.xmlns);
   });
 });
+// verify
