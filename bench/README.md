@@ -87,3 +87,5 @@ and its dependencies installed:
 ```bash
 npm run test:memory -- --lib ../other-checkout
 ```
+
+<!-- throwaway: unchanged library, run 1 -->
